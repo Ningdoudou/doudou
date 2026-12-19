@@ -322,58 +322,46 @@
     growthSong.currentTime = ratio * growthSong.duration;
   });
 
-  /* ---------- Autoplay with a graceful browser fallback ---------- */
+  /* ---------- 进站自动播放（尽可能免点击） ---------- */
   const musicPrompt = document.getElementById("musicPrompt");
   const musicPromptClose = document.getElementById("musicPromptClose");
-  let autoplayTried = false;
-  let autoplayBlocked = false;
-
-  function showMusicPrompt() {
-    if (!musicPrompt) return;
-    musicPrompt.hidden = false;
-    window.requestAnimationFrame(() => musicPrompt.classList.add("is-visible"));
-  }
+  let autoplayUnlocked = false;
 
   function hideMusicPrompt() {
     if (!musicPrompt) return;
     musicPrompt.classList.remove("is-visible");
-    window.setTimeout(() => {
-      if (!musicPrompt.classList.contains("is-visible")) musicPrompt.hidden = true;
-    }, 380);
+    musicPrompt.hidden = true;
   }
 
-  async function attemptAutoplay() {
-    if (!growthSong || autoplayTried) return;
-    autoplayTried = true;
-    growthSong.volume = 0.72;
+  async function tryPlayMusic() {
+    if (!growthSong || autoplayUnlocked) return;
     try {
+      growthSong.volume = 0.72;
       await growthSong.play();
+      autoplayUnlocked = true;
       hideMusicPrompt();
+      removeUnlockListeners();
     } catch (error) {
-      autoplayBlocked = true;
-      showMusicPrompt();
+      /* 浏览器要求先有一次交互才允许有声播放，等待首次交互自动开始 */
     }
   }
 
-  window.addEventListener("load", () => window.setTimeout(attemptAutoplay, 280), { once: true });
-  if (document.readyState === "complete") window.setTimeout(attemptAutoplay, 280);
+  // 进站立即尝试（桌面端允许时会直接响），音频就绪后再试一次
+  growthSong?.addEventListener("canplay", tryPlayMusic);
+  window.addEventListener("load", () => window.setTimeout(tryPlayMusic, 120), { once: true });
+  document.addEventListener("DOMContentLoaded", () => window.setTimeout(tryPlayMusic, 120), { once: true });
+  if (document.readyState !== "loading") window.setTimeout(tryPlayMusic, 120);
 
-  function unlockMusicOnFirstTouch() {
-    if (!autoplayBlocked || !growthSong) return;
-    autoplayBlocked = false;
-    if (growthSong.paused) {
-      growthSong.play().catch(() => {
-        autoplayBlocked = true;
-        showMusicPrompt();
-      });
-    }
+  // 首次任意交互（触摸/点击/按键）即刻自动开始，无需点播放按钮
+  const unlockEvents = ["pointerdown", "pointerup", "touchstart", "touchend", "keydown", "click"];
+  function unlockOnGesture() { tryPlayMusic(); }
+  function removeUnlockListeners() {
+    unlockEvents.forEach((ev) => window.removeEventListener(ev, unlockOnGesture, true));
   }
-
-  document.addEventListener("pointerdown", unlockMusicOnFirstTouch, { capture: true, passive: true });
+  unlockEvents.forEach((ev) => window.addEventListener(ev, unlockOnGesture, { capture: true, passive: true }));
 
   musicPromptClose?.addEventListener("click", (event) => {
     event.stopPropagation();
-    autoplayBlocked = false;
     hideMusicPrompt();
   });
 
