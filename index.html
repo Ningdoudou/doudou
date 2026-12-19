@@ -635,44 +635,63 @@
         </div>
 
         <div class="music-copy reveal">
-          <span class="kicker">05 / MIRACLE AGAIN</span>
-          <h2>奇迹<br><em>再现</em></h2>
-          <p>就像迪迦胸口亮起的那道光芒，这首歌也想悄悄告诉你：无论走到哪里，都要相信奇迹会再次出现。愿它陪着你，勇敢又坚定地长大。</p>
+          <span class="kicker">05 / DOUDOU'S PLAYLIST</span>
+          <h2>兜兜的<br><em>歌单</em></h2>
+          <p>两首歌陪着兜兜一起长大：先跟着猪猪侠元气满满，再听《奇迹再现》给自己打气。点下面的歌名就能切换。</p>
 
           <div class="music-player">
-            <button class="track-toggle" id="trackToggle" type="button" aria-label="播放奇迹再现" aria-pressed="false">
+            <button class="track-skip" id="trackPrev" type="button" aria-label="上一首">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h2.2v14H7zM20 5.5v13L9.5 12 20 5.5Z"/></svg>
+            </button>
+            <button class="track-toggle" id="trackToggle" type="button" aria-label="播放猪猪侠" aria-pressed="false">
               <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
               <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
             </button>
             <div class="track-title">
-              <b>奇迹再现</b>
-              <span>毛华锋 · 迪迦奥特曼主题曲</span>
+              <b id="trackName">猪猪侠</b>
+              <span id="trackArtist">陈洁丽 · 猪猪侠 主题曲</span>
             </div>
             <div class="track-time">
               <span id="trackCurrent">00:00</span>
               <i>/</i>
-              <span id="trackDuration">03:56</span>
+              <span id="trackDuration">03:31</span>
             </div>
+            <button class="track-skip" id="trackNext" type="button" aria-label="下一首">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5h2.2v14H15zM4 5.5v13L14.5 12 4 5.5Z"/></svg>
+            </button>
           </div>
 
           <button class="track-progress" id="trackProgress" type="button" aria-label="拖动播放进度">
             <span id="trackBar"></span>
           </button>
 
+          <div class="music-playlist" id="playlist">
+            <button class="playlist-track is-active" type="button" data-index="0">
+              <span class="pt-no">01</span>
+              <span class="pt-meta"><b>猪猪侠</b><small>陈洁丽 · 猪猪侠 主题曲</small></span>
+              <span class="pt-dur">03:31</span>
+            </button>
+            <button class="playlist-track" type="button" data-index="1">
+              <span class="pt-no">02</span>
+              <span class="pt-meta"><b>奇迹再现</b><small>毛华锋 · 迪迦奥特曼 主题曲</small></span>
+              <span class="pt-dur">03:56</span>
+            </button>
+          </div>
+
           <div class="music-wave" id="musicWave" aria-hidden="true">
             <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
           </div>
 
           <div class="music-foot">
-            <span>LOOP · PLAY SOFTLY</span>
+            <span>PLAYLIST · 2 TRACKS</span>
             <span>写给宁瑞辰 · 2026</span>
           </div>
         </div>
       </div>
-      <audio id="growthSong" src="assets/qiji-zaixian.mp3" loop preload="auto"></audio>
+      <audio id="growthSong" src="assets/zhuzhuxia.mp3" preload="auto"></audio>
       <div class="music-prompt" id="musicPrompt" aria-live="polite" hidden>
         <span class="music-prompt-icon" aria-hidden="true">♪</span>
-        <span class="music-prompt-copy"><b>奇迹再现</b><small>轻触页面，开启音乐</small></span>
+        <span class="music-prompt-copy"><b>兜兜的歌单</b><small>轻触页面，开启音乐</small></span>
         <button type="button" id="musicPromptClose" aria-label="关闭提示">×</button>
       </div>
     </section>

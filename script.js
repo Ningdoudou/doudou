@@ -208,7 +208,7 @@
     if (event.key === "ArrowRight") stepLightbox(1);
   });
 
-  /* ---------- “奇迹再现” audio player ---------- */
+  /* ---------- 歌单播放器：猪猪侠 / 奇迹再现 ---------- */
   const soundButton = document.querySelector(".sound-toggle");
   const growthSong = document.getElementById("growthSong");
   const musicSection = document.getElementById("music");
@@ -217,6 +217,17 @@
   const trackBar = document.getElementById("trackBar");
   const trackCurrent = document.getElementById("trackCurrent");
   const trackDuration = document.getElementById("trackDuration");
+  const trackName = document.getElementById("trackName");
+  const trackArtist = document.getElementById("trackArtist");
+  const trackPrev = document.getElementById("trackPrev");
+  const trackNext = document.getElementById("trackNext");
+  const playlistTracks = [...document.querySelectorAll(".playlist-track")];
+
+  const TRACKS = [
+    { title: "猪猪侠", artist: "陈洁丽 · 猪猪侠 主题曲", src: "assets/zhuzhuxia.mp3", dur: "03:31" },
+    { title: "奇迹再现", artist: "毛华锋 · 迪迦奥特曼 主题曲", src: "assets/qiji-zaixian.mp3", dur: "03:56" }
+  ];
+  let currentTrack = 0;
   let musicPlaying = false;
 
   function formatTime(seconds) {
@@ -224,6 +235,25 @@
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
     return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+  }
+
+  function paintTrackMeta() {
+    const t = TRACKS[currentTrack];
+    if (trackName) trackName.textContent = t.title;
+    if (trackArtist) trackArtist.textContent = t.artist;
+    if (trackDuration) trackDuration.textContent = t.dur;
+    playlistTracks.forEach((el, i) => el.classList.toggle("is-active", i === currentTrack));
+  }
+
+  function loadTrack(index, play) {
+    if (!growthSong) return;
+    currentTrack = ((index % TRACKS.length) + TRACKS.length) % TRACKS.length;
+    growthSong.src = TRACKS[currentTrack].src;
+    paintTrackMeta();
+    if (trackBar) trackBar.style.width = "0%";
+    if (trackCurrent) trackCurrent.textContent = "00:00";
+    growthSong.load();
+    if (play) growthSong.play().catch(() => {});
   }
 
   function syncMusicUI() {
@@ -234,7 +264,7 @@
     soundButton?.setAttribute("aria-pressed", musicPlaying ? "true" : "false");
     soundButton?.setAttribute("aria-label", musicPlaying ? "暂停背景音乐" : "播放背景音乐");
     trackToggle?.setAttribute("aria-pressed", musicPlaying ? "true" : "false");
-    trackToggle?.setAttribute("aria-label", musicPlaying ? "暂停奇迹再现" : "播放奇迹再现");
+    trackToggle?.setAttribute("aria-label", (musicPlaying ? "暂停" : "播放") + TRACKS[currentTrack].title);
   }
 
   async function toggleGrowthSong() {
@@ -250,15 +280,32 @@
     }
   }
 
+  function stepTrack(dir) {
+    const play = !!growthSong && !growthSong.paused && !growthSong.ended;
+    loadTrack(currentTrack + dir, play);
+  }
+
   soundButton?.addEventListener("click", toggleGrowthSong);
   trackToggle?.addEventListener("click", toggleGrowthSong);
+  trackPrev?.addEventListener("click", () => stepTrack(-1));
+  trackNext?.addEventListener("click", () => stepTrack(1));
+  playlistTracks.forEach((el) => {
+    el.addEventListener("click", () => {
+      const idx = Number(el.dataset.index || 0);
+      if (idx === currentTrack) {
+        toggleGrowthSong();
+      } else {
+        loadTrack(idx, true);
+      }
+    });
+  });
 
   growthSong?.addEventListener("play", syncMusicUI);
   growthSong?.addEventListener("pause", syncMusicUI);
-  growthSong?.addEventListener("ended", syncMusicUI);
+  growthSong?.addEventListener("ended", () => { loadTrack(currentTrack + 1, true); });
 
   growthSong?.addEventListener("loadedmetadata", () => {
-    if (trackDuration) trackDuration.textContent = formatTime(growthSong.duration);
+    if (trackDuration && Number.isFinite(growthSong.duration)) trackDuration.textContent = formatTime(growthSong.duration);
   });
 
   growthSong?.addEventListener("timeupdate", () => {
