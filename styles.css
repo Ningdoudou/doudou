@@ -37,12 +37,11 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
   overflow-x: clip;
-  scrollbar-gutter: stable;
+  overflow-y: scroll;
 }
 
 body {
   min-width: 320px;
-  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
