@@ -208,7 +208,7 @@
     if (event.key === "ArrowRight") stepLightbox(1);
   });
 
-  /* ---------- “给兜兜的成长曲” audio player ---------- */
+  /* ---------- “奇迹再现” audio player ---------- */
   const soundButton = document.querySelector(".sound-toggle");
   const growthSong = document.getElementById("growthSong");
   const musicSection = document.getElementById("music");
@@ -234,7 +234,7 @@
     soundButton?.setAttribute("aria-pressed", musicPlaying ? "true" : "false");
     soundButton?.setAttribute("aria-label", musicPlaying ? "暂停背景音乐" : "播放背景音乐");
     trackToggle?.setAttribute("aria-pressed", musicPlaying ? "true" : "false");
-    trackToggle?.setAttribute("aria-label", musicPlaying ? "暂停给兜兜的成长曲" : "播放给兜兜的成长曲");
+    trackToggle?.setAttribute("aria-label", musicPlaying ? "暂停奇迹再现" : "播放奇迹再现");
   }
 
   async function toggleGrowthSong() {
