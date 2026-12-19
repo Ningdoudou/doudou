@@ -362,16 +362,15 @@
     if (document.hidden && growthSong && !growthSong.paused) growthSong.pause();
   });
 
-  // Add a soft loading fade to images once decoded.
+  // Soft fade-in that can never leave an image stuck invisible.
   document.querySelectorAll("img").forEach((image) => {
-    if (image.complete) return;
+    const show = () => { image.style.opacity = "1"; };
+    if (image.complete && image.naturalWidth > 0) { show(); return; }
     image.style.opacity = "0";
     image.style.transition = "opacity .55s ease";
-    image.addEventListener("load", () => {
-      image.style.opacity = "1";
-    }, { once: true });
-    image.addEventListener("error", () => {
-      image.style.opacity = "1";
-    }, { once: true });
+    image.addEventListener("load", show, { once: true });
+    image.addEventListener("error", show, { once: true });
+    // Safety net: force-visible after a short delay even if the load event was missed.
+    window.setTimeout(show, 2500);
   });
 })();
