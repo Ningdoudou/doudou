@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f0e4">
+  <meta name="description" content="宁瑞辰小宝宝的成长日记，收藏从盛夏到初秋的每一个小小瞬间。">
+  <title>宁瑞辰 · 小辰星成长日记</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-seal">辰</span>
+      <span class="brand-text">
+        <b>宁瑞辰的成长日记</b>
+        <small>LITTLE STAR JOURNAL</small>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="#story">写在前面</a>
+      <a href="#timeline">成长时光</a>
+      <a href="#gallery">照片盒子</a>
+      <a href="#music">成长小曲</a>
+      <a href="#letter">一封家书</a>
+    </nav>
+    <button class="sound-toggle" type="button" aria-label="播放或关闭背景音乐" aria-pressed="false">
+      <span class="sound-icon" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+      <span class="sound-label">声音</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-sun" aria-hidden="true"></div>
+      <div class="hero-ring" aria-hidden="true"></div>
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span></span>OUR LITTLE STAR · 2026<span></span></p>
+        <div class="name-wrap">
+          <span class="name-shadow" aria-hidden="true">NING RUI CHEN</span>
+          <h1 id="hero-title">
+            <span class="name-char">宁</span><span class="name-char accent">瑞</span><span class="name-char">辰</span><span class="name-star" aria-hidden="true">✦</span>
+          </h1>
+        </div>
+        <p class="hero-sub">愿你一生安宁，常有瑞光，<br>眼里藏着星辰。</p>
+        <p class="hero-desc">这里收藏着你来到世界后的每一个小小瞬间。<br>喝奶、打哈欠、洗澡、抬头，<br class="mobile-br">还有我们怎么也看不够的你。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#timeline">
+            翻开成长日记
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn-text" href="#film">
+            <span class="mini-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+            </span>
+            先看一段小视频
+          </a>
+        </div>
+        <div class="hero-note">
+          <span class="hand-line"></span>
+          <span class="handwriting">从今天起，认真记录你长大的每一天</span>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" aria-label="宁瑞辰的照片拼贴">
+        <div class="photo-card hero-card hero-card-a" data-float="0.7">
+          <span class="washi tape-a" aria-hidden="true"></span>
+          <div class="photo-window"><img src="assets/photos/04.webp" alt="宁瑞辰闭着眼睛睡觉的近照" fetchpriority="high"></div>
+          <span class="photo-note">sleep tight, little one</span>
+        </div>
+        <div class="photo-card hero-card hero-card-b" data-float="1.4">
+          <span class="washi tape-b" aria-hidden="true"></span>
+          <div class="photo-window"><img src="assets/photos/06.webp" alt="宁瑞辰打了一个大大的哈欠" fetchpriority="high"></div>
+          <span class="photo-note">a big yawn · 07.06</span>
+        </div>
+        <div class="photo-card hero-card hero-card-c" data-float="1">
+          <span class="washi tape-c" aria-hidden="true"></span>
+          <div class="photo-window"><img src="assets/photos/09.webp" alt="被包在襁褓里的宁瑞辰" fetchpriority="high"></div>
+          <span class="photo-note">my little rice dumpling</span>
+        </div>
+
+        <div class="orbit-badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <path id="badgePath" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/>
+            </defs>
+            <text>
+              <textPath href="#badgePath" startOffset="0%">LITTLE STAR · EST. 2026 · NING RUI CHEN · </textPath>
+            </text>
+          </svg>
+          <span>✦</span>
+        </div>
+        <div class="hero-sticker" aria-hidden="true">小小辰星<br><small>our everything</small></div>
+        <svg class="hero-branch" viewBox="0 0 220 280" aria-hidden="true">
+          <path d="M32 268C45 206 74 158 122 112c25-24 50-45 74-64"/>
+          <path d="M78 196c-25-3-39-17-44-40 26-3 43 11 44 40Z"/>
+          <path d="M107 154c2-24 15-38 37-44 3 25-10 40-37 44Z"/>
+          <path d="M143 116c-23-7-34-22-35-45 25 2 38 17 35 45Z"/>
+          <path d="M170 88c1-20 11-33 30-38 2 21-8 34-30 38Z"/>
+        </svg>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>SCROLL</span>
+        <i></i>
+      </div>
+    </section>
+
+    <!-- OPENING -->
+    <section class="opening" id="story">
+      <div class="section-shell">
+        <div class="chapter-line reveal">
+          <span class="chapter-no">01</span>
+          <span>写在最前面</span>
+          <i></i>
+          <small>A NOTE BEFORE WE BEGIN</small>
+        </div>
+
+        <div class="opening-grid">
+          <div class="opening-title reveal">
+            <span class="tiny-en">A LITTLE STAR,<br>OUR WHOLE UNIVERSE.</span>
+            <h2>世界很大，<br>你很小，<br>却是我们的<br><em>整个宇宙。</em></h2>
+            <div class="title-doodle" aria-hidden="true">
+              <svg viewBox="0 0 120 70"><path d="M6 52c18-27 42-38 72-34M64 9l16 8-11 14"/></svg>
+            </div>
+          </div>
+
+          <div class="opening-body reveal">
+            <p class="dropcap">2026年的夏天，你带着一身奶香和细细的呼吸声，住进了我们的世界。从那天起，时间有了新的名字：是你睡着时轻轻翕动的睫毛，是你醒来时慢慢张开的小手，是深夜里一盏不肯熄灭的灯。</p>
+            <p>我们想把这些看似普通的日子认真记下来。因为知道你会长大，会走远，会有自己的星辰大海；而在这一切开始之前，你曾这样小小地、软软地，被我们抱在怀里。</p>
+            <div class="profile-ticket">
+              <div class="ticket-hole" aria-hidden="true"></div>
+              <dl>
+                <div><dt>名字</dt><dd>宁瑞辰</dd></div>
+                <div><dt>小名</dt><dd>小辰星</dd></div>
+                <div><dt>身份</dt><dd>家里新来的小太阳</dd></div>
+                <div><dt>记录开始</dt><dd>2026.07.06</dd></div>
+              </dl>
+              <div class="ticket-stamp">LOVE<br><b>∞</b></div>
+            </div>
+            <p class="signature">—— 爱你的爸爸妈妈</p>
+          </div>
+        </div>
+
+        <div class="stats reveal" aria-label="成长记录数据">
+          <div class="stat">
+            <strong>22</strong><span>张照片</span>
+            <small>被认真收藏的瞬间</small>
+          </div>
+          <div class="stat">
+            <strong>81</strong><span>天</span>
+            <small>从盛夏走到初秋</small>
+          </div>
+          <div class="stat">
+            <strong>11<em>s</em></strong><span>小视频</span>
+            <small>会动的可爱记忆</small>
+          </div>
+          <div class="stat stat-love">
+            <strong>∞</strong><span>喜欢</span>
+            <small>每天都在增加</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="word-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>喝奶</span><i>✦</i><span>打哈欠</span><i>✦</i><span>伸懒腰</span><i>✦</i><span>洗澡澡</span><i>✦</i><span>抬头</span><i>✦</i><span>吃小手</span><i>✦</i><span>睡觉觉</span><i>✦</i><span>被爱</span><i>✦</i>
+        <span>喝奶</span><i>✦</i><span>打哈欠</span><i>✦</i><span>伸懒腰</span><i>✦</i><span>洗澡澡</span><i>✦</i><span>抬头</span><i>✦</i><span>吃小手</span><i>✦</i><span>睡觉觉</span><i>✦</i><span>被爱</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <section class="timeline-section" id="timeline">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <span class="kicker">02 / LITTLE MOMENTS</span>
+          <h2>时光放映机</h2>
+          <p>那些看似普通的日子，后来都成了闪闪发光的纪念日。</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-visual">
+              <div class="taped-photo rotate-left">
+                <span class="washi" aria-hidden="true"></span>
+                <img src="assets/photos/04.webp" alt="宁瑞辰刚出生时闭着眼睛睡觉" loading="lazy">
+                <span class="index-stamp">01</span>
+              </div>
+            </div>
+            <div class="timeline-copy">
+              <div class="entry-date"><b>07.06</b><span>2026</span></div>
+              <h3>初见，你好呀</h3>
+              <p>你把自己缩成小小一团，闭着眼睛，认真地和这个世界打了个照面。我们围在床边看了你很久，谁也舍不得先移开目光。原来“一见钟情”，是真的。</p>
+              <span class="entry-tag"># 初次见面</span>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-visual">
+              <div class="taped-photo rotate-right">
+                <span class="washi" aria-hidden="true"></span>
+                <img src="assets/photos/10.webp" alt="宁瑞辰睡着时把两只小手举过头顶" loading="lazy">
+                <span class="index-stamp">02</span>
+              </div>
+            </div>
+            <div class="timeline-copy">
+              <div class="entry-date"><b>07.18</b><span>2026</span></div>
+              <h3>举手投降的睡姿</h3>
+              <p>睡着睡着，两只小手就举过了头顶，像是在梦里为长大的每一天欢呼。被子盖不住你的可爱，也盖不住我们偷偷笑出声的夜晚。</p>
+              <span class="entry-tag"># 睡颜收藏</span>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-visual">
+              <div class="taped-photo rotate-left">
+                <span class="washi" aria-hidden="true"></span>
+                <img src="assets/photos/11.webp" alt="宁瑞辰戴着一顶小小尖帽" loading="lazy">
+                <span class="index-stamp">03</span>
+              </div>
+            </div>
+            <div class="timeline-copy">
+              <div class="entry-date"><b>08.06</b><span>2026</span></div>
+              <h3>戴小帽子的日子</h3>
+              <p>今天戴上小小的帽子，郑重得像在参加一场只有你当主角的典礼。你安静地睡着，不知道自己的出现，已经让平凡的一天闪闪发光。</p>
+              <span class="entry-tag"># 今日份仪式感</span>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-visual">
+              <div class="taped-photo rotate-right">
+                <span class="washi" aria-hidden="true"></span>
+                <img src="assets/photos/13.webp" alt="宁瑞辰趴在爸爸胸口睡觉" loading="lazy">
+                <span class="index-stamp">04</span>
+              </div>
+            </div>
+            <div class="timeline-copy">
+              <div class="entry-date"><b>08.07</b><span>2026</span></div>
+              <h3>爸爸胸口的安心</h3>
+              <p>趴在他胸前，你睡得又沉又香。原来安全感是有形状的：是心跳，是体温，是一双稳稳托住你的手，也是他低头看你时，忽然变轻的呼吸。</p>
+              <span class="entry-tag"># 爸爸的怀抱</span>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-visual">
+              <div class="taped-photo rotate-left">
+                <span class="washi" aria-hidden="true"></span>
+                <img src="assets/photos/15.webp" alt="宁瑞辰趴在床上努力抬头" loading="lazy">
+                <span class="index-stamp">05</span>
+              </div>
+            </div>
+            <div class="timeline-copy">
+              <div class="entry-date"><b>09.08</b><span>2026</span></div>
+              <h3>努力抬头看世界</h3>
+              <p>你趴在床上，小脸憋得红红的，努力把脑袋抬起来。世界第一次在你眼前展开得更远一点，而我们在旁边，为你这一厘米的进步鼓掌了很久。</p>
+              <span class="entry-tag"># 成长进度 +1</span>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-visual">
+              <div class="taped-photo rotate-right">
+                <span class="washi" aria-hidden="true"></span>
+                <img src="assets/photos/19.webp" alt="宁瑞辰在澡盆里洗澡" loading="lazy">
+                <span class="index-stamp">06</span>
+              </div>
+            </div>
+            <div class="timeline-copy">
+              <div class="entry-date"><b>09.23</b><span>2026</span></div>
+              <h3>洗澡时间到</h3>
+              <p>扑通一声下水，你先是皱了皱眉，随后舒舒服服地泡了起来。水花、泡沫、湿漉漉的小手，还有一个忙前忙后却笑得停不下来的家。</p>
+              <span class="entry-tag"># 香喷喷的小宝贝</span>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-visual">
+              <div class="taped-photo rotate-left">
+                <span class="washi" aria-hidden="true"></span>
+                <img src="assets/photos/21.webp" alt="宁瑞辰睁着眼睛看向镜头" loading="lazy">
+                <span class="index-stamp">07</span>
+              </div>
+            </div>
+            <div class="timeline-copy">
+              <div class="entry-date"><b>09.25</b><span>2026</span></div>
+              <h3>眼睛里的小星星</h3>
+              <p>你看着镜头，眼睛亮晶晶的，像藏了两颗刚睡醒的星星。小手不自觉放进嘴里，那一刻我们忽然明白：你正在用自己的方式，一点点认识这个世界。</p>
+              <span class="entry-tag"># 你好，世界</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery-section" id="gallery">
+      <div class="section-shell">
+        <div class="section-heading gallery-heading reveal">
+          <span class="kicker">03 / PHOTO BOX</span>
+          <h2>把小小的你，<br>铺满整个夏天</h2>
+          <p>每一张都舍不得删，于是全部放进来。点开照片，可以看得更近一点。</p>
+        </div>
+
+        <div class="gallery-filters reveal" role="group" aria-label="照片分类">
+          <button class="filter is-active" type="button" data-filter="all">全部 <span>22</span></button>
+          <button class="filter" type="button" data-filter="first">初见</button>
+          <button class="filter" type="button" data-filter="sleep">睡颜</button>
+          <button class="filter" type="button" data-filter="daily">小日常</button>
+          <button class="filter" type="button" data-filter="bath">洗澡时间</button>
+          <button class="filter" type="button" data-filter="grow">成长</button>
+        </div>
+
+        <div class="gallery-grid reveal">
+          <button class="gallery-item" type="button" data-cat="first sleep" data-caption="第一次见面，请多关照" data-date="2026 · 夏">
+            <img src="assets/photos/01.webp" alt="宁瑞辰第一次被裹在襁褓里" loading="lazy"><span class="gallery-overlay"><b>第一次见面，请多关照</b><small>2026 · 夏</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="first sleep" data-caption="被爱包围的小小一团" data-date="2026 · 夏">
+            <img src="assets/photos/02.webp" alt="宁瑞辰穿着浅蓝色衣服睡觉" loading="lazy"><span class="gallery-overlay"><b>被爱包围的小小一团</b><small>2026 · 夏</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="first daily" data-caption="伸个懒腰，长高一点" data-date="2026 · 夏">
+            <img src="assets/photos/03.webp" alt="宁瑞辰伸开双臂躺着" loading="lazy"><span class="gallery-overlay"><b>伸个懒腰，长高一点</b><small>2026 · 夏</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="first sleep" data-caption="睡梦里的第一张特写" data-date="2026.07.06">
+            <img src="assets/photos/04.webp" alt="宁瑞辰闭眼睡觉的特写" loading="lazy"><span class="gallery-overlay"><b>睡梦里的第一张特写</b><small>2026.07.06</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="first daily" data-caption="裹在柔软的云朵里" data-date="2026.07.06">
+            <img src="assets/photos/05.webp" alt="宁瑞辰被白色和黄色襁褓包裹" loading="lazy"><span class="gallery-overlay"><b>裹在柔软的云朵里</b><small>2026.07.06</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="first daily" data-caption="啊——一个大大的哈欠" data-date="2026.07.06">
+            <img src="assets/photos/06.webp" alt="宁瑞辰张嘴打哈欠" loading="lazy"><span class="gallery-overlay"><b>啊——一个大大的哈欠</b><small>2026.07.06</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="first sleep" data-caption="奶香味的黄昏" data-date="2026.07.06">
+            <img src="assets/photos/07.webp" alt="宁瑞辰戴着小帽子睡觉" loading="lazy"><span class="gallery-overlay"><b>奶香味的黄昏</b><small>2026.07.06</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="first sleep" data-caption="蓝色小被子里的小鲸鱼" data-date="2026.07.07">
+            <img src="assets/photos/08.webp" alt="宁瑞辰裹在蓝色小被子里" loading="lazy"><span class="gallery-overlay"><b>蓝色小被子里的小鲸鱼</b><small>2026.07.07</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="first sleep" data-caption="今日份的糯米团子" data-date="2026.07.08">
+            <img src="assets/photos/09.webp" alt="宁瑞辰被包成襁褓" loading="lazy"><span class="gallery-overlay"><b>今日份的糯米团子</b><small>2026.07.08</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="sleep daily" data-caption="举手投降的睡姿" data-date="2026.07.18">
+            <img src="assets/photos/10.webp" alt="宁瑞辰睡觉时举着双手" loading="lazy"><span class="gallery-overlay"><b>举手投降的睡姿</b><small>2026.07.18</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="daily" data-caption="戴上小帽子，今天也很认真" data-date="2026.08.06">
+            <img src="assets/photos/11.webp" alt="宁瑞辰戴着针织小尖帽" loading="lazy"><span class="gallery-overlay"><b>戴上小帽子，今天也很认真</b><small>2026.08.06</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="daily sleep" data-caption="在怀里睡成一朵云" data-date="2026.08.06">
+            <img src="assets/photos/12.webp" alt="宁瑞辰在大人的怀抱里睡着" loading="lazy"><span class="gallery-overlay"><b>在怀里睡成一朵云</b><small>2026.08.06</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="daily" data-caption="爸爸的心跳，是最好的摇篮曲" data-date="2026.08.07">
+            <img src="assets/photos/13.webp" alt="宁瑞辰趴在爸爸胸前" loading="lazy"><span class="gallery-overlay"><b>爸爸的心跳，是最好的摇篮曲</b><small>2026.08.07</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="sleep daily" data-caption="在自己的小床上，做着大大的梦" data-date="2026.09.04">
+            <img src="assets/photos/14.webp" alt="宁瑞辰在婴儿床里睡觉" loading="lazy"><span class="gallery-overlay"><b>在自己的小床上，做着大大的梦</b><small>2026.09.04</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="grow daily" data-caption="第一次努力抬头看世界" data-date="2026.09.08">
+            <img src="assets/photos/15.webp" alt="宁瑞辰趴着抬头" loading="lazy"><span class="gallery-overlay"><b>第一次努力抬头看世界</b><small>2026.09.08</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="sleep grow" data-caption="衣服短了一点，你又长大一点" data-date="2026.09.14">
+            <img src="assets/photos/16.webp" alt="宁瑞辰穿着米色衣服睡觉" loading="lazy"><span class="gallery-overlay"><b>衣服短了一点，你又长大一点</b><small>2026.09.14</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="daily" data-caption="爸爸喂的奶，好像更甜一点" data-date="2026 · 秋">
+            <img src="assets/photos/17.webp" alt="爸爸抱着宁瑞辰喂奶" loading="lazy"><span class="gallery-overlay"><b>爸爸喂的奶，好像更甜一点</b><small>2026 · 秋</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="sleep daily" data-caption="枕着秋天午后的光" data-date="2026.09.23">
+            <img src="assets/photos/18.webp" alt="宁瑞辰侧躺在枕边睡觉" loading="lazy"><span class="gallery-overlay"><b>枕着秋天午后的光</b><small>2026.09.23</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="bath grow" data-caption="扑通扑通，洗澡时间到" data-date="2026.09.23">
+            <img src="assets/photos/19.webp" alt="宁瑞辰在澡盆里洗澡" loading="lazy"><span class="gallery-overlay"><b>扑通扑通，洗澡时间到</b><small>2026.09.23</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="bath grow" data-caption="光溜溜的小米其林" data-date="2026.09.23">
+            <img src="assets/photos/20.webp" alt="宁瑞辰洗澡时露出肉乎乎的小胳膊" loading="lazy"><span class="gallery-overlay"><b>光溜溜的小米其林</b><small>2026.09.23</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="grow daily" data-caption="小手放进嘴里，尝到了长大的味道" data-date="2026.09.25">
+            <img src="assets/photos/21.webp" alt="宁瑞辰躺着把小手放在嘴边" loading="lazy"><span class="gallery-overlay"><b>小手放进嘴里，尝到了长大的味道</b><small>2026.09.25</small></span>
+          </button>
+          <button class="gallery-item" type="button" data-cat="daily" data-caption="你好呀，镜头那边的人" data-date="2026.09.25">
+            <img src="assets/photos/22.webp" alt="宁瑞辰睁大眼睛看向镜头" loading="lazy"><span class="gallery-overlay"><b>你好呀，镜头那边的人</b><small>2026.09.25</small></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILM -->
+    <section class="film-section" id="film">
+      <div class="film-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="film-shell">
+        <div class="film-copy reveal">
+          <span class="kicker light">04 / A MOVING MEMORY</span>
+          <h2>十一秒，<br>够我反复心动。</h2>
+          <p>你打哈欠、眨眼、皱眉，又慢慢睡着。十一个短短的时间里，藏着一整个家的欢喜。以后每次翻到这里，都能重新听见你当时轻轻的呼吸。</p>
+          <div class="film-meta">
+            <span><b>00:11</b> 片长</span>
+            <span><b>2026</b> 家中</span>
+            <span><b>01</b> 段原片</span>
+          </div>
+          <div class="film-quote">“你什么都不用做，<br>光是存在，就足够让我们欢喜。”</div>
+        </div>
+        <div class="film-frame reveal">
+          <div class="film-tape top" aria-hidden="true"></div>
+          <div class="film-tape bottom" aria-hidden="true"></div>
+          <video controls playsinline preload="metadata" poster="assets/photos/18.webp">
+            <source src="assets/film.mp4" type="video/mp4">
+            你的浏览器暂不支持视频播放。
+          </video>
+          <span class="film-label">OUR LITTLE FILM · 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORIGINAL LULLABY -->
+    <section class="music-section" id="music">
+      <div class="music-glow" aria-hidden="true"></div>
+      <div class="music-shell">
+        <div class="music-art reveal">
+          <div class="record-player">
+            <div class="vinyl" id="vinyl">
+              <div class="vinyl-grooves" aria-hidden="true"></div>
+              <div class="vinyl-label">
+                <span>兜兜</span>
+                <small>GROW<br>WITH LOVE</small>
+              </div>
+            </div>
+            <div class="tonearm" aria-hidden="true">
+              <span class="tonearm-base"></span>
+              <span class="tonearm-rod"></span>
+              <span class="tonearm-head"></span>
+            </div>
+            <span class="music-note note-a" aria-hidden="true">♪</span>
+            <span class="music-note note-b" aria-hidden="true">♫</span>
+            <span class="music-note note-c" aria-hidden="true">✦</span>
+          </div>
+          <span class="music-hand">给兜兜的第一首小曲</span>
+        </div>
+
+        <div class="music-copy reveal">
+          <span class="kicker">05 / A SONG FOR DOUDOU</span>
+          <h2>给兜兜的<br><em>成长曲</em></h2>
+          <p>把想对你说的话，谱成一首轻轻的摇篮曲。钢琴像落在窗边的光，八音盒像你梦里的小星星。愿你听着它，慢慢长大。</p>
+
+          <div class="music-player">
+            <button class="track-toggle" id="trackToggle" type="button" aria-label="播放给兜兜的成长曲" aria-pressed="false">
+              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+            </button>
+            <div class="track-title">
+              <b>给兜兜的成长曲</b>
+              <span>原创摇篮曲 · 钢琴与八音盒</span>
+            </div>
+            <div class="track-time">
+              <span id="trackCurrent">00:00</span>
+              <i>/</i>
+              <span id="trackDuration">01:45</span>
+            </div>
+          </div>
+
+          <button class="track-progress" id="trackProgress" type="button" aria-label="拖动播放进度">
+            <span id="trackBar"></span>
+          </button>
+
+          <div class="music-wave" id="musicWave" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+
+          <div class="music-foot">
+            <span>LOOP · PLAY SOFTLY</span>
+            <span>写给宁瑞辰 · 2026</span>
+          </div>
+        </div>
+      </div>
+      <audio id="growthSong" src="assets/doudou-growth-song.wav" loop preload="auto"></audio>
+      <div class="music-prompt" id="musicPrompt" aria-live="polite" hidden>
+        <span class="music-prompt-icon" aria-hidden="true">♪</span>
+        <span class="music-prompt-copy"><b>给兜兜的成长曲</b><small>轻触页面，开启音乐</small></span>
+        <button type="button" id="musicPromptClose" aria-label="关闭提示">×</button>
+      </div>
+    </section>
+
+    <!-- LETTER -->
+    <section class="letter-section" id="letter">
+      <div class="section-shell">
+        <div class="letter-head reveal">
+          <span class="kicker">06 / A LETTER FOR YOU</span>
+          <h2>写给未来的你</h2>
+        </div>
+        <div class="letter-stage reveal">
+          <div class="letter-side left" aria-hidden="true">
+            <span>愿你一生安宁</span><i></i><span>常有瑞光</span><i></i><span>眼里有星辰</span>
+          </div>
+          <article class="letter-paper">
+            <span class="letter-tape" aria-hidden="true"></span>
+            <div class="letter-stamp" aria-hidden="true">LOVE<br><b>2026</b></div>
+            <p class="letter-to">亲爱的瑞辰：</p>
+            <p>写下这封信的时候，你正躺在不远处，睡得脸颊红扑扑的。窗外的光落在你的小被子上，安静得像一首很慢很慢的歌。</p>
+            <p>我们不急着许愿你成为多么厉害的人。我们只希望你健康、平安，心里有爱，也一直被爱包围。希望你对世界保持好奇，对一朵花、一阵风、一只小猫都愿意停下来打招呼；希望你难过时可以哭，开心时可以放声大笑；希望无论走多远，都记得家里总有一盏灯为你亮着。</p>
+            <p>名字里的“宁”，是愿你一生安宁；“瑞”，是愿你常有瑞光；“辰”，是愿你眼里有星辰，脚下有远方。剩下的路，你慢慢走，我们慢慢陪。</p>
+            <p class="letter-em">你不需要成为我们的骄傲，<br>你本身就是。</p>
+            <p class="letter-sign">爱你的爸爸妈妈<br><span>2026年秋</span></p>
+            <div class="letter-flower" aria-hidden="true">
+              <svg viewBox="0 0 140 100">
+                <path d="M12 88C37 64 65 48 101 33"/>
+                <path d="M44 67c-14-2-22-10-25-24 14-1 24 7 25 24Z"/>
+                <path d="M72 51c-11-7-15-17-11-30 12 4 17 14 11 30Z"/>
+                <circle cx="104" cy="29" r="7"/><circle cx="114" cy="19" r="5"/><circle cx="118" cy="35" r="5"/>
+              </svg>
+            </div>
+          </article>
+          <div class="letter-side right" aria-hidden="true">
+            <span>慢慢长大</span><i></i><span>慢慢发光</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-star" aria-hidden="true">✦</span>
+    <p class="footer-name">宁瑞辰</p>
+    <p class="footer-line">成长还在继续，故事未完待续。</p>
+    <div class="footer-bottom">
+      <span>小辰星成长日记</span>
+      <span>MADE WITH LOVE · 2026</span>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="照片查看器" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="关闭照片查看器">×</button>
+    <button class="lightbox-nav prev" type="button" aria-label="上一张">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <figure class="lightbox-content">
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+      <figcaption>
+        <span class="lightbox-caption"></span>
+        <span class="lightbox-date"></span>
+      </figcaption>
+    </figure>
+    <button class="lightbox-nav next" type="button" aria-label="下一张">
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <div class="lightbox-count" aria-hidden="true"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
