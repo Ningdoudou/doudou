@@ -224,8 +224,8 @@
   const playlistTracks = [...document.querySelectorAll(".playlist-track")];
 
   const TRACKS = [
-    { title: "猪猪侠", artist: "陈洁丽 · 猪猪侠 主题曲", src: "assets/zhuzhuxia.mp3", dur: "03:31" },
-    { title: "奇迹再现", artist: "毛华锋 · 迪迦奥特曼 主题曲", src: "assets/qiji-zaixian.mp3", dur: "03:56" }
+    { title: "猪猪侠", artist: "陈洁丽 · 猪猪侠 主题曲", src: "assets/zhuzhuxia-30s.mp3", dur: "00:30" },
+    { title: "奇迹再现", artist: "毛华锋 · 迪迦奥特曼 主题曲", src: "assets/qiji-60s.mp3", dur: "01:00" }
   ];
   let currentTrack = 0;
   let musicPlaying = false;
