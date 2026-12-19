@@ -36,12 +36,13 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
-  overflow-x: hidden;
+  overflow-x: clip;
+  scrollbar-gutter: stable;
 }
 
 body {
   min-width: 320px;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
